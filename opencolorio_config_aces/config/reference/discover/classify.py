@@ -945,6 +945,12 @@ CTLTransform` class are tried on the underlying
             if line.startswith("//"):
                 line = line[2:].strip()  # noqa: PLW2901
 
+                # Skipping the license header.
+                if line.startswith(
+                    ("SPDX-License-Identifier", "Copyright Contributors")
+                ):
+                    continue
+
                 for pattern, substitution in PATTERNS_DESCRIPTION_CTL.items():
                     line = re.sub(pattern, substitution, line)  # noqa: PLW2901
 
@@ -1186,11 +1192,14 @@ def discover_aces_ctl_transforms(
     root_directory = os.path.normpath(os.path.expandvars(root_directory))
 
     ctl_transforms = defaultdict(list)
-    for directory, _sub_directories, filenames in os.walk(root_directory):
+    for directory, sub_directories, filenames in os.walk(root_directory):
+        # Sorting for a deterministic discovery order across platforms.
+        sub_directories.sort()
+
         if not filenames:
             continue
 
-        for filename in filenames:
+        for filename in sorted(filenames):
             if not filename.lower().endswith(EXTENSION_CTL):
                 continue
 
