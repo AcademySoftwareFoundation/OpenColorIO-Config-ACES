@@ -110,7 +110,7 @@ D-Log_D-Gamut_Whitepaper.pdf
 
     # ACES transform ID from the CTL file
     aces_transform_id = (
-        "urn:ampas:aces:transformId:v2.0:CSC.DJI.DLog_DGamut_to_ACES.a1.v1"
+        "urn:ampas:aces:transformId:v2.0:CSC.DJI.DLog_DGamut_to_ACES.a2.v1"
     )
 
     # Generate full transform.

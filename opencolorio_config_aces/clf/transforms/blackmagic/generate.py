@@ -126,11 +126,12 @@ def generate_clf_transforms_bmdfilm(
 
     mtx = matrix_RGB_to_RGB_transform("Blackmagic Wide Gamut", "ACES2065-1", "CAT02")
 
-    # Taking the color space name and IDT transform ID from:
+    # Taking the color space name from:
     #   https://github.com/ampas/aces-dev/pull/126/files
+    # The transform ID is the one listed in the *ACES* transform registry.
     aces_transform_id = (
-        "urn:ampas:aces:transformId:v1.5:"
-        "IDT.BlackmagicDesign.BMDFilm_WideGamut_Gen5.a1.v1"
+        "urn:ampas:aces:transformId:v2.0:"
+        "CSC.Blackmagic.BMDFilm_WideGamut_Gen5_to_ACES.a2.v1"
     )
 
     # Generate full transform.
